@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="800">
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 14px; }
+    rect { fill: #f9fafb; stroke: #374151; stroke-width: 1.5; rx: 6; }
+    line, path { stroke: #6b7280; }
+  </style>
+  <text x="20" y="30" font-size="20" font-weight="bold">FitMindSync UML Class Diagram</text>
+
+  <!-- Classes -->
+  <rect x="30" y="60" width="230" height="180"/>
+  <text x="40" y="80" font-weight="bold">User</text>
+  <text x="40" y="105">- id: int</text>
+  <text x="40" y="125">- username: String</text>
+  <text x="40" y="145">- passwordHash: String</text>
+  <text x="40" y="165">- goal: String</text>
+
+  <rect x="300" y="60" width="260" height="220"/>
+  <text x="310" y="80" font-weight="bold">MoodAnalyzer</text>
+  <text x="310" y="105">+ detectEmotion(text: String): String</text>
+  <text x="310" y="125">+ analyze(text: String): MoodResult</text>
+  <text x="310" y="145">- pipeline: StanfordCoreNLP</text>
+
+  <rect x="600" y="60" width="220" height="160"/>
+  <text x="610" y="80" font-weight="bold">MoodResult</text>
+  <text x="610" y="105">- emotion: String</text>
+  <text x="610" y="125">- sentiment: String</text>
+  <text x="610" y="145">+ getters</text>
+
+  <rect x="30" y="270" width="280" height="140"/>
+  <text x="40" y="290" font-weight="bold">WorkoutRecommender</text>
+  <text x="40" y="315">+ recommend(emotion: String): List&lt;String&gt;</text>
+
+  <rect x="340" y="270" width="280" height="160"/>
+  <text x="350" y="290" font-weight="bold">Dashboard</text>
+  <text x="350" y="315">+ updateMood(mood: String)</text>
+  <text x="350" y="335">+ updateRecommendations(recos: List&lt;String&gt;)</text>
+
+  <rect x="650" y="270" width="260" height="160"/>
+  <text x="660" y="290" font-weight="bold">AuthService</text>
+  <text x="660" y="315">+ register(username, password, goal): boolean</text>
+  <text x="660" y="335">+ login(username, password): Integer</text>
+
+  <rect x="30" y="450" width="300" height="160"/>
+  <text x="40" y="470" font-weight="bold">DatabaseConnection</text>
+  <text x="40" y="495">+ getConnection(): Connection</text>
+
+  <rect x="360" y="450" width="300" height="180"/>
+  <text x="370" y="470" font-weight="bold">MoodDao</text>
+  <text x="370" y="495">+ addMood(userId, text, emotion, sentiment, timestamp): int</text>
+
+  <rect x="700" y="450" width="300" height="160"/>
+  <text x="710" y="470" font-weight="bold">ActivityDao</text>
+  <text x="710" y="495">+ addActivity(userId, date, steps, calories, workoutType)</text>
+
+  <rect x="30" y="630" width="300" height="160"/>
+  <text x="40" y="650" font-weight="bold">RecommendationDao</text>
+  <text x="40" y="675">+ addRecommendation(userId, moodId, recommended, createdAt)</text>
+
+  <!-- Relations -->
+  <line x1="450" y1="160" x2="710" y2="160"/>
+  <text x="520" y="150">MoodAnalyzer returns MoodResult</text>
+
+  <line x1="520" y1="340" x2="520" y2="460"/>
+  <text x="480" y="420" transform="rotate(-90 480,420)">Dashboard uses MoodDao</text>
+
+  <line x1="170" y1="630" x2="170" y2="540"/>
+  <text x="130" y="590" transform="rotate(-90 130,590)">MoodDao linked to RecommendationDao</text>
+
+  <line x1="150" y1="530" x2="150" y2="390"/>
+  <text x="110" y="470" transform="rotate(-90 110,470)">DatabaseConnection used by DAOs</text>
+</svg>

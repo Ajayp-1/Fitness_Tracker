@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900">
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 14px; }
+    rect { fill: #f9fafb; stroke: #374151; stroke-width: 1.5; rx: 6; }
+    line, path { stroke: #6b7280; }
+    marker#arrow { markerWidth: 10; markerHeight: 7; refX: 10; refY: 3.5; orient: auto; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="10" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 Z" fill="#6b7280" />
+    </marker>
+  </defs>
+
+  <text x="20" y="30" font-size="20" font-weight="bold">Sequence Diagram: Mood Detection and Recommendation</text>
+
+  <!-- Lifelines -->
+  <rect x="60" y="60" width="140" height="30"/>
+  <text x="70" y="80" font-weight="bold">User</text>
+  <line x1="130" y1="90" x2="130" y2="850" stroke-dasharray="6,6"/>
+
+  <rect x="260" y="60" width="180" height="30"/>
+  <text x="270" y="80" font-weight="bold">FitMindSyncApp</text>
+  <line x1="350" y1="90" x2="350" y2="850" stroke-dasharray="6,6"/>
+
+  <rect x="480" y="60" width="180" height="30"/>
+  <text x="490" y="80" font-weight="bold">MoodAnalyzer</text>
+  <line x1="570" y1="90" x2="570" y2="850" stroke-dasharray="6,6"/>
+
+  <rect x="700" y="60" width="200" height="30"/>
+  <text x="710" y="80" font-weight="bold">WorkoutRecommender</text>
+  <line x1="800" y1="90" x2="800" y2="850" stroke-dasharray="6,6"/>
+
+  <rect x="940" y="60" width="180" height="30"/>
+  <text x="950" y="80" font-weight="bold">MoodDao/DB</text>
+  <line x1="1030" y1="90" x2="1030" y2="850" stroke-dasharray="6,6"/>
+
+  <!-- Interactions -->
+  <text x="60" y="120">1) Enter mood text or capture voice</text>
+  <line x1="130" y1="140" x2="350" y2="140" marker-end="url(#arrow)"/>
+
+  <text x="260" y="170">2) analyze(text)</text>
+  <line x1="350" y1="190" x2="570" y2="190" marker-end="url(#arrow)"/>
+
+  <text x="480" y="220">3) MoodResult(emotion, sentiment)</text>
+  <line x1="570" y1="240" x2="350" y2="240" marker-end="url(#arrow)"/>
+
+  <text x="260" y="270">4) recommend(emotion)</text>
+  <line x1="350" y1="290" x2="800" y2="290" marker-end="url(#arrow)"/>
+
+  <text x="700" y="320">5) List&lt;String&gt; recommendations</text>
+  <line x1="800" y1="340" x2="350" y2="340" marker-end="url(#arrow)"/>
+
+  <text x="260" y="370">6) Persist mood & recos</text>
+  <line x1="350" y1="390" x2="1030" y2="390" marker-end="url(#arrow)"/>
+
+  <text x="940" y="420">7) IDs returned</text>
+  <line x1="1030" y1="440" x2="350" y2="440" marker-end="url(#arrow)"/>
+
+  <text x="260" y="470">8) Update dashboard</text>
+  <line x1="350" y1="490" x2="130" y2="490" marker-end="url(#arrow)"/>
+
+  <!-- Alt for voice capture -->
+  <rect x="250" y="540" width="800" height="260" fill="#eef2ff" stroke="#4f46e5" rx="8"/>
+  <text x="260" y="560" font-weight="bold">alt Voice capture</text>
+  <text x="260" y="585">When user chooses voice:</text>
+  <text x="260" y="610">- FitMindSyncApp -> VoiceMoodAnalyzer.captureAndAnalyze()</text>
+  <text x="260" y="635">- Returns MoodResult based on audio features</text>
+  <text x="260" y="660">Else (fallback): use text MoodAnalyzer.analyze(text)</text>
+
+  <!-- Notes -->
+  <rect x="60" y="820" width="1080" height="60" fill="#fef3c7" stroke="#f59e0b" rx="8"/>
+  <text x="70" y="845">Note: The database layer uses SQLite via JDBC. DatabaseInitializer runs schema.sql at startup to ensure tables exist.</text>
+</svg>

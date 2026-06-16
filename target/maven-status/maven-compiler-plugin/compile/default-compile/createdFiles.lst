@@ -1,0 +1,15 @@
+com\fitmindsync\mood\MoodResult.class
+com\fitmindsync\recommendation\RecommendationDao.class
+com\fitmindsync\tracker\ActivityDao.class
+com\fitmindsync\util\PasswordUtils.class
+com\fitmindsync\db\DatabaseConnection.class
+com\fitmindsync\mood\MoodAnalyzer.class
+com\fitmindsync\ui\Dashboard.class
+com\fitmindsync\FitMindSyncApp.class
+com\fitmindsync\model\User.class
+com\fitmindsync\mood\MoodDao.class
+com\fitmindsync\mood\VoiceMoodAnalyzer.class
+com\fitmindsync\auth\AuthService.class
+com\fitmindsync\recommendation\WorkoutRecommender.class
+com\fitmindsync\tracker\ActivityTracker.class
+com\fitmindsync\db\DatabaseInitializer.class
